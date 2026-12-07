@@ -29,7 +29,7 @@ claude plugin install murmur-computing@murmur-computing
 3. Murmur sets up a local server on this Mac in the background: about 5 minutes and 300 MB, once. Claude tells you when it is ready and runs the job.
 4. To add another Mac, ask Claude "add my other Mac to Murmur". You paste one line on that Mac.
 
-The MCP servers are hosted by the Murmur command-line tool. If it is not on this Mac yet, Claude asks before it runs the signed installer (`curl -fsSL https://cdn.murmurcomputing.ai/install.sh | sh`), then asks you to reconnect the server with `/mcp`.
+The MCP servers are hosted by the Murmur command-line tool. If it is not on this Mac yet, Claude asks before it downloads and runs the signed installer (`curl -fsSL https://cdn.murmurcomputing.ai/install.sh -o "${TMPDIR:-/tmp}/murmur-install.sh"`, then `sh "${TMPDIR:-/tmp}/murmur-install.sh"`), then asks you to reconnect the server with `/mcp`.
 
 ## Requirements
 

@@ -30,11 +30,9 @@ def installer_url():
 
 def _say():
     where = "~/.murmur"
-    extra = (" Windows joins a fleet whose server runs on a Mac; use murmur_invite on the Mac first."
-             if sys.platform == "win32" else "")
     return ("Murmur is not installed on this computer. May I install it? It downloads about 300 MB into %s "
             "(no sudo; one PATH line is added to your shell profile) after checking a signed release manifest. "
-            "Terms: %s.%s Ask the human yes or no; never answer for them." % (where, TERMS_URL, extra))
+            "Terms: %s. Ask the human yes or no; never answer for them." % (where, TERMS_URL))
 
 
 class _SameHost(urllib.request.HTTPRedirectHandler):
