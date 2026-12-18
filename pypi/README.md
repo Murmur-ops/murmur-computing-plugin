@@ -2,7 +2,7 @@
 
 <!-- mcp-name: ai.murmurcomputing/murmur -->
 
-Murmur's MCP server for AI agents. The agent hands Murmur a NumPy script, or the Python functions to offload, plus a deadline. Murmur runs the work on your own Macs and Windows PCs and returns the answer and whether the deadline was met. Free for up to 10 devices.
+Murmur's MCP server for AI agents. The agent hands Murmur a NumPy script, or the Python functions to offload, plus a deadline. Murmur runs the work on your own Macs and Windows PCs and returns the answer and whether the deadline was met. Free for up to 5 devices.
 
 ## Add it to your agent
 
@@ -17,8 +17,8 @@ Any MCP client that runs stdio servers works the same way: command `uvx`, argume
 
 1. On the first tool call, the agent shows you Murmur's Terms and asks yes or no.
 2. If Murmur is not on this machine, the agent asks before it runs Murmur's signed installer.
-3. Setup runs in the background: about 5 minutes and 300 MB, once.
-4. To add another Mac, ask the agent; it calls `murmur_invite` and you paste one line on that Mac.
+3. Setup runs in the background: about 5 minutes and 4 to 7 GB, once.
+4. To add another Mac or Windows PC on the same network, ask the agent; it calls `murmur_invite`, and on the other computer the agent runs `murmur link join`. Nothing to paste.
 
 ## What this package is
 

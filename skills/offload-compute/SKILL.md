@@ -37,11 +37,11 @@ No deadline: Murmur takes the fastest route it can price and may keep the job he
 2. Next calls return `MURMUR_STARTING` while Murmur sets up a local server in the background: about 5 minutes and 4 to 7 GB, once. Relay `say`, wait about a minute, call again.
 3. `TERMS_DECLINED`: stop.
 
-No account is needed for up to 10 devices.
+No account is needed for up to 5 devices.
 
 If you have no `murmur` tools and no shell (claude.ai chat on the web or a phone), do not try to install anything: tell the human that Murmur's tools run locally and need Claude Code or Cowork on their own Mac or Windows PC, then stop.
 
-If the `murmur` tools are missing entirely, the Murmur CLI that hosts them is not on this machine yet. Ask the human: "Murmur's tools need its installer. May I run it? It downloads a signed tool into ~/.murmur." Only on a clear yes, run `curl -fsSL https://cdn.murmurcomputing.ai/install.sh | sh` and read the last JSON line (`"ok":true` means done). On Windows, the installer is downloaded first and never piped into a shell: run `Invoke-WebRequest -UseBasicParsing https://cdn.murmurcomputing.ai/install.ps1 -OutFile "$env:TEMP\install.ps1"`, then `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\install.ps1"` as the normal user (it refuses an administrator shell). Then ask the human to reconnect the server (`/mcp` in Claude Code) or start a new session, and continue at step 1.
+If the `murmur` tools are missing entirely, the Murmur CLI that hosts them is not on this machine yet. Ask the human: "Murmur's tools need its installer. May I run it? It downloads a signed tool into ~/.murmur." Only on a clear yes, download the installer, then run it (it is a plain shell script; never pipe it into a shell): `curl -fsSL https://cdn.murmurcomputing.ai/install.sh -o "${TMPDIR:-/tmp}/murmur-install.sh"`, then `sh "${TMPDIR:-/tmp}/murmur-install.sh"`, and read the last JSON line (`"ok":true` means done). On Windows, the installer is downloaded first and never piped into a shell: run `Invoke-WebRequest -UseBasicParsing https://cdn.murmurcomputing.ai/install.ps1 -OutFile "$env:TEMP\install.ps1"`, then `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\install.ps1"` as the normal user, and follow https://cdn.murmurcomputing.ai/START-HERE.md for setup. Never download Murmur's release files (`.whl`, `.tar.gz`) to install them yourself: the installer is the only supported path. Then ask the human to reconnect the server (`/mcp` in Claude Code) or start a new session, and continue at step 1.
 
 ## Adding devices
 
@@ -51,7 +51,7 @@ Call `murmur_invite` on the device that runs the Murmur server and give the huma
 - If the server is a Windows PC, the first invite returns `LAN_APPROVAL_REQUIRED` with a `question` and `choices`. Ask the human, then call again with `lan_answer` set to THEIR choice and the `lan_nonce` it gave. Approving shows a Windows administrator prompt.
 - Then `murmur_fleet` shows the new device.
 
-At 10 devices `murmur_fleet` and `murmur_invite` return `capacity.at_cap: true`. Show the human `capacity.note`: an 11th device needs their email, an account and payment, and is refused until then. Only on their yes call `murmur_fleet` again with `upgrade: true` and show `capacity.upgrade.say`. Never ask for or accept a licence key.
+At 5 devices `murmur_fleet` and `murmur_invite` return `capacity.at_cap: true`. Show the human `capacity.note`: a 6th device needs their email, an account and payment, and is refused until then. Only on their yes call `murmur_fleet` again with `upgrade: true` and show `capacity.upgrade.say`. Never ask for or accept a licence key.
 
 A new device first runs a device test of about 2 minutes. Until `murmur_fleet` shows a `gflops` other than 200.0, jobs may stay here.
 
